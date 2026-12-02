@@ -6,5 +6,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: node tests/regression.mjs && node tests/audit.mjs
+      - name: Install browser test tools
+        run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser acceptance
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          npx playwright test tests/browser.spec.mjs --workers=1
