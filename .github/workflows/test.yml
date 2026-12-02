@@ -6,5 +6,5 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630e3c1a8e4bdf2bcb1e6c9e9
+      - uses: actions/checkout@v4
       - run: node tests/regression.mjs && node tests/audit.mjs
